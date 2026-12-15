@@ -21,3 +21,12 @@ export default async function () {
     </div>
   );
 }
+
+// Form 태그
+
+{
+  /* <form>
+  <input name="userId" value="무명" />
+  <button type="submit"></button>
+</form>; */
+}
