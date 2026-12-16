@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             <Link href="/">Home </Link>
             {" | "}
-            <Link href="posts"> 글 목록 </Link>
+            <Link href="/posts"> 글 목록 </Link>
             {" | "}
             <Link href="/about"> 소개 </Link>
             {" | "}

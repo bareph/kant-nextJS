@@ -12,7 +12,7 @@ export default async function EditPostPage({
   const post = await getPost(Number(id));
 
   // 데이터가 없을 경우 Not-Found
-  if (!post) notFound;
+  if (!post) notFound();
 
   return (
     <>

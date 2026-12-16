@@ -53,7 +53,7 @@ export async function updatePost(
   try {
     const result = await pool.query(
       "UPDATE public.posts SET title = $1, content = $2 WHERE id = $3",
-      [],
+      [title, content, id],
     );
     if (result.rowCount === 0) return "수정한 글이 없습니다.";
   } catch (error) {
@@ -64,4 +64,24 @@ export async function updatePost(
   revalidatePath("/posts");
   revalidatePath(`/posts/${id}`);
   redirect(`/posts/${id}`);
+}
+
+export async function deletePost(
+  _prev: string,
+  formData: FormData,
+): Promise<string> {
+  const id = Number(formData.get("id"));
+  try {
+    const result = await pool.query("DELETE FROM public.posts WHERE id = $1", [
+      id,
+    ]);
+    if (result.rowCount === 0) return "삭제할 글이 없습니다.";
+  } catch (error) {
+    console.error(error);
+    return "삭제 실패";
+  }
+  revalidatePath("/posts");
+  revalidatePath(`/posts/${id}`);
+  // 삭제된 글의 상세 페이지는 더 이상 없으므로 목록으로 이동
+  redirect("/posts");
 }
